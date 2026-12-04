@@ -6,9 +6,15 @@
 #include <touchgfx/Texts.hpp>
 #include <touchgfx/TypedText.hpp>
 #include <touchgfx/Unicode.hpp>
+#include <touchgfx/hal/ExternalFlash.h>
 #include <touchgfx/hal/HAL.hpp>
 #include <touchgfx/lcd/LCD.hpp>
 #include <texts/TypedTextDatabase.hpp>
+
+namespace touchgfx
+{
+static uint32_t text_flash_offset = 0;
+}
 
 uint16_t touchgfx::Font::getStringWidth(const touchgfx::Unicode::UnicodeChar* text, ...) const
 {
@@ -60,10 +66,16 @@ extern const touchgfx::TypedText::TypedTextData* const typedTextDatabaseArray[];
 
 TEXT_LOCATION_FLASH_PRAGMA
 KEEP extern const touchgfx::Unicode::UnicodeChar texts_all_languages[] TEXT_LOCATION_FLASH_ATTRIBUTE = {
-    0x45, 0x54, 0x48, 0x5f, 0x54, 0x45, 0x53, 0x54, 0x0, // @0 "ETH_TEST"
-    0x2, 0x0, // @9 "<>"
-    0x64, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x0, // @11 "default"
-    0x56, 0x30, 0x30, 0x2e, 0x30, 0x31, 0x0 // @19 "V00.01"
+    0x42, 0x41, 0x54, 0x54, 0x45, 0x52, 0x59, 0x20, 0x4c, 0x45, 0x56, 0x45, 0x4c, 0x0, // @0 "BATTERY LEVEL"
+    0x44, 0x61, 0x79, 0x73, 0x3a, 0x20, 0x2, 0x0, // @14 "Days: <>"
+    0x2, 0x25, 0x0, // @22 "<>%"
+    0x2, 0x41, 0x0, // @25 "<>A"
+    0x45, 0x54, 0x48, 0x5f, 0x54, 0x45, 0x53, 0x54, 0x0, // @28 "ETH_TEST"
+    0x64, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x0, // @37 "default"
+    0x56, 0x30, 0x30, 0x2e, 0x30, 0x31, 0x0, // @45 "V00.01"
+    0x31, 0x30, 0x30, 0x0, // @52 "100"
+    0x2, 0x20, 0x0, // @56 "<> "
+    0x32, 0x34, 0x0 // @59 "24"
 };
 
 TEXT_LOCATION_FLASH_PRAGMA
@@ -103,9 +115,9 @@ void touchgfx::Texts::setLanguage(touchgfx::LanguageId id)
         else
         {
             // Compiled and linked in languages
-            currentLanguagePtr = texts_all_languages;
-            currentLanguageIndices = staticLanguageIndices[id];
-            currentLanguageTypedText = typedTextDatabaseArray[id];
+            currentLanguagePtr = (const touchgfx::Unicode::UnicodeChar*)((const uint8_t*)texts_all_languages + text_flash_offset);
+            currentLanguageIndices = (const uint32_t*)((const uint8_t*)staticLanguageIndices[id] + text_flash_offset);
+            currentLanguageTypedText = (const touchgfx::TypedText::TypedTextData*)((const uint8_t*)typedTextDatabaseArray[id] + text_flash_offset);
         }
     }
 
@@ -125,4 +137,9 @@ void touchgfx::Texts::setTranslation(touchgfx::LanguageId id, const void* transl
 const touchgfx::Unicode::UnicodeChar* touchgfx::Texts::getText(TypedTextId id) const
 {
     return &currentLanguagePtr[currentLanguageIndices[id]];
+}
+
+extern "C" void touchgfx_setTextFlashOffset(uint32_t offset)
+{
+    touchgfx::text_flash_offset = offset;
 }

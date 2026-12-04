@@ -16,6 +16,16 @@
 #include <gui/mainscreen_screen/MainScreenPresenter.hpp>
 #include <gui/screen_screen/screenView.hpp>
 #include <gui/screen_screen/screenPresenter.hpp>
+#include <gui/startscreen_screen/StartScreenView.hpp>
+#include <gui/startscreen_screen/StartScreenPresenter.hpp>
+#include <gui/menuscreen_screen/MenuScreenView.hpp>
+#include <gui/menuscreen_screen/MenuScreenPresenter.hpp>
+#include <gui/medicalscreen_screen/MedicalScreenView.hpp>
+#include <gui/medicalscreen_screen/MedicalScreenPresenter.hpp>
+#include <gui/industrialscreen_screen/IndustrialScreenView.hpp>
+#include <gui/industrialscreen_screen/IndustrialScreenPresenter.hpp>
+#include <gui/ev_chargerscreen_screen/EV_ChargerScreenView.hpp>
+#include <gui/ev_chargerscreen_screen/EV_ChargerScreenPresenter.hpp>
 
 
 /**
@@ -40,7 +50,12 @@ public:
      */
     typedef touchgfx::meta::TypeList< MainScreenView,
             touchgfx::meta::TypeList< screenView,
-            touchgfx::meta::Nil >
+            touchgfx::meta::TypeList< StartScreenView,
+            touchgfx::meta::TypeList< MenuScreenView,
+            touchgfx::meta::TypeList< MedicalScreenView,
+            touchgfx::meta::TypeList< IndustrialScreenView,
+            touchgfx::meta::TypeList< EV_ChargerScreenView,
+            touchgfx::meta::Nil > > > > > >
             > GeneratedViewTypes;
 
     /**
@@ -54,7 +69,12 @@ public:
      */
     typedef touchgfx::meta::TypeList< MainScreenPresenter,
             touchgfx::meta::TypeList< screenPresenter,
-            touchgfx::meta::Nil >
+            touchgfx::meta::TypeList< StartScreenPresenter,
+            touchgfx::meta::TypeList< MenuScreenPresenter,
+            touchgfx::meta::TypeList< MedicalScreenPresenter,
+            touchgfx::meta::TypeList< IndustrialScreenPresenter,
+            touchgfx::meta::TypeList< EV_ChargerScreenPresenter,
+            touchgfx::meta::Nil > > > > > >
             > GeneratedPresenterTypes;
 
     /**
@@ -77,7 +97,7 @@ public:
 
     virtual void gotoStartScreen(FrontendApplication& app)
     {
-        app.gotoMainScreenScreenNoTransition();
+        app.gotoStartScreenScreenNoTransition();
     }
 protected:
     FrontendHeapBase(touchgfx::AbstractPartition& presenters, touchgfx::AbstractPartition& views, touchgfx::AbstractPartition& transitions, FrontendApplication& app)

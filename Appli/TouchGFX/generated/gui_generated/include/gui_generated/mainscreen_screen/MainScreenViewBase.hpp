@@ -10,7 +10,6 @@
 #include <touchgfx/widgets/Box.hpp>
 #include <touchgfx/widgets/Image.hpp>
 #include <touchgfx/mixins/ClickListener.hpp>
-#include <touchgfx/widgets/Button.hpp>
 
 class MainScreenViewBase : public touchgfx::View<MainScreenPresenter>
 {
@@ -30,7 +29,6 @@ protected:
     touchgfx::Box __background;
     touchgfx::Box box1;
     touchgfx::ClickListener< touchgfx::Image > image1;
-    touchgfx::Button button1;
 
 private:
 

@@ -123,35 +123,46 @@ void HAL_XSPI_MspInit(XSPI_HandleTypeDef* hxspi)
     }
     __HAL_RCC_XSPI1_CLK_ENABLE();
 
-    __HAL_RCC_GPIOP_CLK_ENABLE();
     __HAL_RCC_GPIOO_CLK_ENABLE();
+    __HAL_RCC_GPIOP_CLK_ENABLE();
     /**XSPI1 GPIO Configuration
+    PO3     ------> XSPIM_P1_DQS1
+    PP10     ------> XSPIM_P1_IO10
+    PP12     ------> XSPIM_P1_IO12
+    PP14     ------> XSPIM_P1_IO14
     PP2     ------> XSPIM_P1_IO2
     PP5     ------> XSPIM_P1_IO5
     PO2     ------> XSPIM_P1_DQS0
     PP1     ------> XSPIM_P1_IO1
+    PP11     ------> XSPIM_P1_IO11
+    PP15     ------> XSPIM_P1_IO15
     PP3     ------> XSPIM_P1_IO3
     PP0     ------> XSPIM_P1_IO0
     PP7     ------> XSPIM_P1_IO7
+    PP8     ------> XSPIM_P1_IO8
+    PP13     ------> XSPIM_P1_IO13
     PP4     ------> XSPIM_P1_IO4
     PO4     ------> XSPIM_P1_CLK
     PP6     ------> XSPIM_P1_IO6
     PO0     ------> XSPIM_P1_NCS1
+    PP9     ------> XSPIM_P1_IO9
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_5|GPIO_PIN_1|GPIO_PIN_3
-                          |GPIO_PIN_0|GPIO_PIN_7|GPIO_PIN_4|GPIO_PIN_6;
-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    GPIO_InitStruct.Alternate = GPIO_AF9_XSPIM_P1;
-    HAL_GPIO_Init(GPIOP, &GPIO_InitStruct);
-
-    GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_4|GPIO_PIN_0;
+    GPIO_InitStruct.Pin = GPIO_PIN_3|GPIO_PIN_2|GPIO_PIN_4|GPIO_PIN_0;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF9_XSPIM_P1;
     HAL_GPIO_Init(GPIOO, &GPIO_InitStruct);
+
+    GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_12|GPIO_PIN_14|GPIO_PIN_2
+                          |GPIO_PIN_5|GPIO_PIN_1|GPIO_PIN_11|GPIO_PIN_15
+                          |GPIO_PIN_3|GPIO_PIN_0|GPIO_PIN_7|GPIO_PIN_8
+                          |GPIO_PIN_13|GPIO_PIN_4|GPIO_PIN_6|GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF9_XSPIM_P1;
+    HAL_GPIO_Init(GPIOP, &GPIO_InitStruct);
 
     /* USER CODE BEGIN XSPI1_MspInit 1 */
 
@@ -224,22 +235,33 @@ void HAL_XSPI_MspDeInit(XSPI_HandleTypeDef* hxspi)
     __HAL_RCC_XSPI1_CLK_DISABLE();
 
     /**XSPI1 GPIO Configuration
+    PO3     ------> XSPIM_P1_DQS1
+    PP10     ------> XSPIM_P1_IO10
+    PP12     ------> XSPIM_P1_IO12
+    PP14     ------> XSPIM_P1_IO14
     PP2     ------> XSPIM_P1_IO2
     PP5     ------> XSPIM_P1_IO5
     PO2     ------> XSPIM_P1_DQS0
     PP1     ------> XSPIM_P1_IO1
+    PP11     ------> XSPIM_P1_IO11
+    PP15     ------> XSPIM_P1_IO15
     PP3     ------> XSPIM_P1_IO3
     PP0     ------> XSPIM_P1_IO0
     PP7     ------> XSPIM_P1_IO7
+    PP8     ------> XSPIM_P1_IO8
+    PP13     ------> XSPIM_P1_IO13
     PP4     ------> XSPIM_P1_IO4
     PO4     ------> XSPIM_P1_CLK
     PP6     ------> XSPIM_P1_IO6
     PO0     ------> XSPIM_P1_NCS1
+    PP9     ------> XSPIM_P1_IO9
     */
-    HAL_GPIO_DeInit(GPIOP, GPIO_PIN_2|GPIO_PIN_5|GPIO_PIN_1|GPIO_PIN_3
-                          |GPIO_PIN_0|GPIO_PIN_7|GPIO_PIN_4|GPIO_PIN_6);
+    HAL_GPIO_DeInit(GPIOO, GPIO_PIN_3|GPIO_PIN_2|GPIO_PIN_4|GPIO_PIN_0);
 
-    HAL_GPIO_DeInit(GPIOO, GPIO_PIN_2|GPIO_PIN_4|GPIO_PIN_0);
+    HAL_GPIO_DeInit(GPIOP, GPIO_PIN_10|GPIO_PIN_12|GPIO_PIN_14|GPIO_PIN_2
+                          |GPIO_PIN_5|GPIO_PIN_1|GPIO_PIN_11|GPIO_PIN_15
+                          |GPIO_PIN_3|GPIO_PIN_0|GPIO_PIN_7|GPIO_PIN_8
+                          |GPIO_PIN_13|GPIO_PIN_4|GPIO_PIN_6|GPIO_PIN_9);
 
     /* USER CODE BEGIN XSPI1_MspDeInit 1 */
 

@@ -18,10 +18,6 @@ MainScreenViewBase::MainScreenViewBase()
     image1.setXY(608, 336);
     image1.setBitmap(touchgfx::Bitmap(BITMAP_BUTTON_01_00_ID));
     add(image1);
-
-    button1.setXY(839, 204);
-    button1.setBitmaps(touchgfx::Bitmap(BITMAP_BUTTON_01_00_ID), touchgfx::Bitmap(BITMAP_BUTTON_01_01_ID));
-    add(button1);
 }
 
 MainScreenViewBase::~MainScreenViewBase()

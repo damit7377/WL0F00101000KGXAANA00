@@ -27,6 +27,8 @@
 
 extern "C" I2C_HandleTypeDef hi2c1;
 extern "C" volatile uint8_t CTP_InterruptPending;
+extern "C" volatile uint8_t CTP_ErrorCode;
+extern "C" volatile uint32_t CTP_LastI2CError;
 
 GPIO_InitTypeDef GPIO_InitStruct = {0};
 
@@ -36,6 +38,7 @@ static uint16_t resolution_y;
 static int32_t lastTouchX;
 static int32_t lastTouchY;
 static bool touchActive;
+static bool touchControllerReady;
 
 static constexpr uint16_t GT928_I2C_ADDRESS = 0xBA;
 static constexpr uint16_t GT928_STATUS_REGISTER = 0x814E;
@@ -61,6 +64,7 @@ void STM32TouchController::init()
      *
      */
     uint8_t resolutionData[4] = {0};
+    touchControllerReady = false;
 
     GPIO_InitStruct.Pin = CTP_INT_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -75,7 +79,7 @@ void STM32TouchController::init()
     HAL_Delay( 60 );
 
     GPIO_InitStruct.Pin = CTP_INT_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(CTP_INT_GPIO_Port, &GPIO_InitStruct);
 
@@ -85,7 +89,8 @@ void STM32TouchController::init()
                I2C_MEMADD_SIZE_16BIT, resolutionData,
                sizeof(resolutionData), 10) != HAL_OK)
     {
-      Error_Handler();
+      CTP_ErrorCode = CTP_ERROR_INIT_READ;
+      CTP_LastI2CError = HAL_I2C_GetError(&hi2c1);
       return;
     }
 
@@ -93,16 +98,13 @@ void STM32TouchController::init()
     resolution_y = (uint16_t)resolutionData[2] | ((uint16_t)resolutionData[3] << 8);
     if (resolution_x < 2U || resolution_y < 2U)
     {
-      Error_Handler();
+      CTP_ErrorCode = CTP_ERROR_INVALID_RESOLUTION;
+      CTP_LastI2CError = HAL_I2C_ERROR_NONE;
       return;
     }
-
-    GPIO_InitStruct.Pin = CTP_INT_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(CTP_INT_GPIO_Port, &GPIO_InitStruct);
     CTP_InterruptPending = 0U;
     touchActive = false;
+    touchControllerReady = true;
 }
 
 bool STM32TouchController::sampleTouch(int32_t& x, int32_t& y)
@@ -118,9 +120,21 @@ bool STM32TouchController::sampleTouch(int32_t& x, int32_t& y)
      *
      */
     uint8_t status = 0U;
+    if (!touchControllerReady)
+    {
+      return false;
+    }
+    if (CTP_InterruptPending == 0U)
+    {
+      return false;
+    }
+    CTP_InterruptPending = 0U;
+
     if (HAL_I2C_Mem_Read(&hi2c1, GT928_I2C_ADDRESS, GT928_STATUS_REGISTER,
                I2C_MEMADD_SIZE_16BIT, &status, 1U, 10U) != HAL_OK)
     {
+      CTP_ErrorCode = CTP_ERROR_STATUS_READ;
+      CTP_LastI2CError = HAL_I2C_GetError(&hi2c1);
       CTP_InterruptPending = 1U;
       return reportLastTouch(x, y);
     }
@@ -130,7 +144,8 @@ bool STM32TouchController::sampleTouch(int32_t& x, int32_t& y)
     if (Touch.Status == 0U)
     {
       Touch.Number = 0U;
-      return reportLastTouch(x, y);
+      touchActive = false;
+      return false;
     }
 
     uint8_t coordinateData[5] = {0};
@@ -140,6 +155,8 @@ bool STM32TouchController::sampleTouch(int32_t& x, int32_t& y)
                I2C_MEMADD_SIZE_16BIT, coordinateData,
                sizeof(coordinateData), 10U) != HAL_OK)
     {
+      CTP_ErrorCode = CTP_ERROR_COORDINATE_READ;
+      CTP_LastI2CError = HAL_I2C_GetError(&hi2c1);
       CTP_InterruptPending = 1U;
       return reportLastTouch(x, y);
     }
@@ -148,6 +165,8 @@ bool STM32TouchController::sampleTouch(int32_t& x, int32_t& y)
     if (HAL_I2C_Mem_Write(&hi2c1, GT928_I2C_ADDRESS, GT928_STATUS_REGISTER,
                 I2C_MEMADD_SIZE_16BIT, &clearStatus, 1U, 10U) != HAL_OK)
     {
+      CTP_ErrorCode = CTP_ERROR_STATUS_WRITE;
+      CTP_LastI2CError = HAL_I2C_GetError(&hi2c1);
       CTP_InterruptPending = 1U;
       return reportLastTouch(x, y);
     }

@@ -306,17 +306,17 @@ static void MX_XSPI1_Init(void)
   hxspi1.Instance = XSPI1;
   hxspi1.Init.FifoThresholdByte = 2;
   hxspi1.Init.MemoryMode = HAL_XSPI_SINGLE_MEM;
-  hxspi1.Init.MemoryType = HAL_XSPI_MEMTYPE_APMEM;
-  hxspi1.Init.MemorySize = HAL_XSPI_SIZE_128MB;
+  hxspi1.Init.MemoryType = HAL_XSPI_MEMTYPE_APMEM_16BITS;
+  hxspi1.Init.MemorySize = HAL_XSPI_SIZE_256MB;
   hxspi1.Init.ChipSelectHighTimeCycle = 5;
   hxspi1.Init.FreeRunningClock = HAL_XSPI_FREERUNCLK_DISABLE;
   hxspi1.Init.ClockMode = HAL_XSPI_CLOCK_MODE_0;
-  hxspi1.Init.WrapSize = HAL_XSPI_WRAP_NOT_SUPPORTED;
+  hxspi1.Init.WrapSize = HAL_XSPI_WRAP_32_BYTES;
   hxspi1.Init.ClockPrescaler = 0;
   hxspi1.Init.SampleShifting = HAL_XSPI_SAMPLE_SHIFT_NONE;
-  hxspi1.Init.ChipSelectBoundary = HAL_XSPI_BONDARYOF_8KB;
+  hxspi1.Init.ChipSelectBoundary = HAL_XSPI_BONDARYOF_16KB;
   hxspi1.Init.MaxTran = 0;
-  hxspi1.Init.Refresh = 0;
+  hxspi1.Init.Refresh = 396;
   hxspi1.Init.MemorySelect = HAL_XSPI_CSSEL_NCS1;
   if (HAL_XSPI_Init(&hxspi1) != HAL_OK)
   {
@@ -398,8 +398,8 @@ static void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPION_CLK_ENABLE();
-  __HAL_RCC_GPIOP_CLK_ENABLE();
   __HAL_RCC_GPIOO_CLK_ENABLE();
+  __HAL_RCC_GPIOP_CLK_ENABLE();
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 

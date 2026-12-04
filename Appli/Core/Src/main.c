@@ -39,6 +39,11 @@
 #define LCD_WIDTH       1280U
 #define LCD_HEIGHT      800U
 #define LCD_FB_ADDR     ((uintptr_t)__lcd_framebuffer_start__)
+#define LCD_FB_SIZE     (LCD_WIDTH * LCD_HEIGHT * sizeof(uint16_t))
+#define LCD_FB_BACK_ADDR (LCD_FB_ADDR + LCD_FB_SIZE)
+#define NEMAGFX_POOL_TEST_ADDR ((volatile uint32_t *)0x903E8000U)
+#define PSRAM_BENCH_ADDR       ((volatile uint32_t *)0x90500000U)
+#define PSRAM_BENCH_WORDS      (16U * 1024U) /* 64 KB */
 #define RGB565_BLUE     0x001FU
 #define RGB565_GREEN    0x07E0U
 #define RGB565_RED      0xF800U
@@ -54,8 +59,24 @@
 /* USER CODE BEGIN PM */
 Touch_t Touch;
 volatile uint8_t CTP_InterruptPending;
+volatile uint8_t CTP_ErrorCode;
+volatile uint32_t CTP_LastI2CError;
 volatile uint32_t LTDC_FifoUnderrunCount;
 volatile uint32_t LTDC_TransferErrorCount;
+volatile uint32_t PSRAM_BenchmarkWriteCycles;
+volatile uint32_t PSRAM_BenchmarkReadCycles;
+volatile uint32_t PSRAM_BenchmarkWriteMBps;
+volatile uint32_t PSRAM_BenchmarkReadMBps;
+volatile uint32_t PSRAM_BenchmarkReadChecksum;
+volatile uint32_t PSRAM_BenchmarkExpectedChecksum;
+volatile uint8_t PSRAM_BenchmarkPassed;
+volatile uint32_t InternalSram_BenchmarkWriteCycles;
+volatile uint32_t InternalSram_BenchmarkReadCycles;
+volatile uint32_t InternalSram_BenchmarkWriteMBps;
+volatile uint32_t InternalSram_BenchmarkReadMBps;
+volatile uint32_t InternalSram_BenchmarkReadChecksum;
+volatile uint32_t InternalSram_BenchmarkExpectedChecksum;
+volatile uint8_t InternalSram_BenchmarkPassed;
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -109,18 +130,18 @@ const osThreadAttr_t TouchGFXTask_attributes = {
   .stack_size = 4096 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
-/* Definitions for ETHLoopbackTask */
-osThreadId_t ETHLoopbackTaskHandle;
-const osThreadAttr_t ETHLoopbackTask_attributes = {
-  .name = "ETHLoopbackTask",
-  .stack_size = 512 * 4,
-  .priority = (osPriority_t) osPriorityNormal,
-};
 /* USER CODE BEGIN PV */
 extern uint8_t __lcd_framebuffer_start__[];
 static ETH_LoopbackHandleTypeDef ethLoopback;
 static UART_EchoHandleTypeDef uart5Echo;
 static UART_EchoHandleTypeDef uart8Echo;
+static volatile uint32_t internalSramBenchmarkBuffer[PSRAM_BENCH_WORDS];
+static osThreadId_t ETHLoopbackTaskHandle;
+static const osThreadAttr_t ETHLoopbackTask_attributes = {
+  .name = "ETHLoopbackTask",
+  .stack_size = 512 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -139,16 +160,138 @@ static void MX_UART8_Init(void);
 static void MX_ETH_Init(void);
 void StartDefaultTask(void *argument);
 extern void TouchGFX_Task(void *argument);
-extern void StartETHLoopbackTask(void *argument);
 
 /* USER CODE BEGIN PFP */
 static void LCD_FillColor(uint16_t color);
 static void APP_FillFrameBuffer(uint16_t color);
 static void APP_RunColorCycleTest(void);
+static void APP_TestExternalRam(void);
+static void APP_RunPsramBenchmark(void);
+static void APP_RunInternalSramBenchmark(void);
+extern void StartETHLoopbackTask(void *argument);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+static void APP_TestExternalRam(void)
+{
+  volatile uint32_t *address = NEMAGFX_POOL_TEST_ADDR;
+
+  *address = 0x55AA1234U;
+  if (*address != 0x55AA1234U)
+  {
+    Error_Handler();
+  }
+
+  *address = 0xA5A5A5A5U;
+  if (*address != 0xA5A5A5A5U)
+  {
+    Error_Handler();
+  }
+}
+
+static void APP_RunPsramBenchmark(void)
+{
+  volatile uint32_t *buffer = PSRAM_BENCH_ADDR;
+  const uint32_t bytes = PSRAM_BENCH_WORDS * sizeof(uint32_t);
+  uint32_t expectedChecksum = 0U;
+  uint32_t checksum = 0U;
+  uint32_t start;
+  uint32_t end;
+
+  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT->CYCCNT = 0U;
+  DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+
+  start = DWT->CYCCNT;
+  for (uint32_t i = 0U; i < PSRAM_BENCH_WORDS; i++)
+  {
+    uint32_t value = 0xA5A50000U ^ i;
+    buffer[i] = value;
+    expectedChecksum ^= value;
+  }
+  __DSB();
+  end = DWT->CYCCNT;
+
+  PSRAM_BenchmarkWriteCycles = end - start;
+
+  start = DWT->CYCCNT;
+  for (uint32_t i = 0U; i < PSRAM_BENCH_WORDS; i++)
+  {
+    checksum ^= buffer[i];
+  }
+  __DSB();
+  end = DWT->CYCCNT;
+
+  PSRAM_BenchmarkReadCycles = end - start;
+  PSRAM_BenchmarkReadChecksum = checksum;
+  PSRAM_BenchmarkExpectedChecksum = expectedChecksum;
+  PSRAM_BenchmarkPassed = (checksum == expectedChecksum) ? 1U : 0U;
+
+  if (PSRAM_BenchmarkWriteCycles != 0U)
+  {
+    PSRAM_BenchmarkWriteMBps =
+        (uint32_t)(((uint64_t)bytes * SystemCoreClock) /
+                   ((uint64_t)PSRAM_BenchmarkWriteCycles * 1000000ULL));
+  }
+
+  if (PSRAM_BenchmarkReadCycles != 0U)
+  {
+    PSRAM_BenchmarkReadMBps =
+        (uint32_t)(((uint64_t)bytes * SystemCoreClock) /
+                   ((uint64_t)PSRAM_BenchmarkReadCycles * 1000000ULL));
+  }
+}
+
+static void APP_RunInternalSramBenchmark(void)
+{
+  volatile uint32_t *buffer = internalSramBenchmarkBuffer;
+  const uint32_t bytes = PSRAM_BENCH_WORDS * sizeof(uint32_t);
+  uint32_t expectedChecksum = 0U;
+  uint32_t checksum = 0U;
+  uint32_t start;
+  uint32_t end;
+
+  start = DWT->CYCCNT;
+  for (uint32_t i = 0U; i < PSRAM_BENCH_WORDS; i++)
+  {
+    uint32_t value = 0xA5A50000U ^ i;
+    buffer[i] = value;
+    expectedChecksum ^= value;
+  }
+  __DSB();
+  end = DWT->CYCCNT;
+
+  InternalSram_BenchmarkWriteCycles = end - start;
+
+  start = DWT->CYCCNT;
+  for (uint32_t i = 0U; i < PSRAM_BENCH_WORDS; i++)
+  {
+    checksum ^= buffer[i];
+  }
+  __DSB();
+  end = DWT->CYCCNT;
+
+  InternalSram_BenchmarkReadCycles = end - start;
+  InternalSram_BenchmarkReadChecksum = checksum;
+  InternalSram_BenchmarkExpectedChecksum = expectedChecksum;
+  InternalSram_BenchmarkPassed = (checksum == expectedChecksum) ? 1U : 0U;
+
+  if (InternalSram_BenchmarkWriteCycles != 0U)
+  {
+    InternalSram_BenchmarkWriteMBps =
+        (uint32_t)(((uint64_t)bytes * SystemCoreClock) /
+                   ((uint64_t)InternalSram_BenchmarkWriteCycles * 1000000ULL));
+  }
+
+  if (InternalSram_BenchmarkReadCycles != 0U)
+  {
+    InternalSram_BenchmarkReadMBps =
+        (uint32_t)(((uint64_t)bytes * SystemCoreClock) /
+                   ((uint64_t)InternalSram_BenchmarkReadCycles * 1000000ULL));
+  }
+}
 
 static void Set_Brightness_Duty(uint8_t duty)
 {
@@ -160,12 +303,25 @@ static void Set_Brightness_Duty(uint8_t duty)
 
 static void APP_FillFrameBuffer(uint16_t color)
 {
-  volatile uint32_t *fb = (volatile uint32_t *)LCD_FB_ADDR;
+  uintptr_t frontAddress = (uintptr_t)LTDC_Layer1->CFBAR;
+  uintptr_t backAddress = (frontAddress == LCD_FB_ADDR) ? LCD_FB_BACK_ADDR : LCD_FB_ADDR;
+  volatile uint32_t *fb = (volatile uint32_t *)backAddress;
   uint32_t twoPixels = ((uint32_t)color << 16) | color;
 
   for (uint32_t i = 0; i < (LCD_WIDTH * LCD_HEIGHT) / 2U; i++)
   {
     fb[i] = twoPixels;
+  }
+
+  SCB_CleanDCache_by_Addr((void *)backAddress, (int32_t)LCD_FB_SIZE);
+
+  if (HAL_LTDC_SetAddress_NoReload(&hltdc, (uint32_t)backAddress, LTDC_LAYER_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_LTDC_Reload(&hltdc, LTDC_RELOAD_VERTICAL_BLANKING) != HAL_OK)
+  {
+    Error_Handler();
   }
 }
 
@@ -275,6 +431,8 @@ int main(void)
     Error_Handler();
   }
   LCD_FillColor(RGB565_BLACK);
+  APP_RunPsramBenchmark();
+  APP_RunInternalSramBenchmark();
 //  APP_RunColorCycleTest();
   /* USER CODE END 2 */
 
@@ -304,11 +462,13 @@ int main(void)
   /* creation of TouchGFXTask */
   TouchGFXTaskHandle = osThreadNew(TouchGFX_Task, NULL, &TouchGFXTask_attributes);
 
-  /* creation of ETHLoopbackTask */
-  ETHLoopbackTaskHandle = osThreadNew(StartETHLoopbackTask, &ethLoopback, &ETHLoopbackTask_attributes);
-
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  ETHLoopbackTaskHandle = osThreadNew(StartETHLoopbackTask, &ethLoopback, &ETHLoopbackTask_attributes);
+  if (ETHLoopbackTaskHandle == NULL)
+  {
+    Error_Handler();
+  }
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -662,7 +822,7 @@ static void MX_LTDC_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN LTDC_Init 2 */
-  
+
   /* USER CODE END LTDC_Init 2 */
 
 }
@@ -829,13 +989,16 @@ static void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOE_CLK_ENABLE();
+  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOG_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPION_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOF, RENDER_TIME_Pin|VSYNC_FREQ_Pin|FRAME_RATE_Pin|MCU_ACTIVE_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOE, TFT_EN_Pin|TFT_SETB_Pin|TFT_NRST_Pin|CTP_RST_Pin, GPIO_PIN_RESET);
@@ -845,6 +1008,13 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(TFT_LR_GPIO_Port, TFT_LR_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : RENDER_TIME_Pin VSYNC_FREQ_Pin FRAME_RATE_Pin MCU_ACTIVE_Pin */
+  GPIO_InitStruct.Pin = RENDER_TIME_Pin|VSYNC_FREQ_Pin|FRAME_RATE_Pin|MCU_ACTIVE_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
 
   /*Configure GPIO pins : TFT_EN_Pin TFT_SETB_Pin TFT_NRST_Pin CTP_RST_Pin */
   GPIO_InitStruct.Pin = TFT_EN_Pin|TFT_SETB_Pin|TFT_NRST_Pin|CTP_RST_Pin;
@@ -874,7 +1044,8 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(CTP_INT_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
-
+  HAL_NVIC_SetPriority(EXTI8_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(EXTI8_IRQn);
   /* USER CODE END MX_GPIO_Init_2 */
 }
 
@@ -1031,10 +1202,12 @@ static void MPU_Config(void)
   */
   MPU_InitStruct.Number = MPU_REGION_NUMBER1;
   MPU_InitStruct.BaseAddress = 0x90000000;
-  MPU_InitStruct.Size = MPU_REGION_SIZE_16MB;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_32MB;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL1;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_BUFFERABLE;
 
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
@@ -1042,7 +1215,6 @@ static void MPU_Config(void)
   */
   MPU_InitStruct.Number = MPU_REGION_NUMBER2;
   MPU_InitStruct.BaseAddress = 0x70000000;
-  MPU_InitStruct.Size = MPU_REGION_SIZE_32MB;
   MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_ENABLE;
 
@@ -1056,6 +1228,17 @@ static void MPU_Config(void)
   MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL1;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
   MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+  /** Initializes and configures the Region and the memory to be protected
+  */
+  MPU_InitStruct.Number = MPU_REGION_NUMBER4;
+  MPU_InitStruct.BaseAddress = 0x90000000;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_4MB;
+  MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
 
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
   /* Enables the MPU */

@@ -73,8 +73,8 @@ void HAL_GPU2D_CommandListCpltCallback(GPU2D_HandleTypeDef* hgpu2d, uint32_t Cmd
 
 void HAL_GPU2D_ErrorCallback(GPU2D_HandleTypeDef *hgpu2d)
 {
-    uint32_t val = nema_reg_read(GPU2D_SYS_INTERRUPT); /* clear the ER interrupt */
-    nema_reg_write(GPU2D_SYS_INTERRUPT, val);
+    uint32_t val = nema_reg_read(GPU2D_SYS_INTERRUPT);
+    nema_reg_write(GPU2D_SYS_INTERRUPT, val); /* clear the ER interrupt */
 
     /* external GPU2D cache maintenance */
     if (val & (1UL << 2))

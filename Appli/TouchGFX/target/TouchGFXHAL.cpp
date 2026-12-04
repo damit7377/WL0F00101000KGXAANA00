@@ -23,6 +23,7 @@
 #include <TouchGFXHAL.hpp>
 
 /* USER CODE BEGIN TouchGFXHAL.cpp */
+#include <touchgfx/hal/GPIO.hpp>
 
 using namespace touchgfx;
 
@@ -65,6 +66,7 @@ void TouchGFXHAL::setTFTFrameBuffer(uint16_t* address)
     // and implement the needed functionality here.
 
     TouchGFXGeneratedHAL::setTFTFrameBuffer(address);
+    touchgfx::GPIO::toggle(touchgfx::GPIO::FRAME_RATE);
 }
 
 /**
@@ -100,12 +102,8 @@ bool TouchGFXHAL::blockCopy(void* RESTRICT dest, const void* RESTRICT src, uint3
  */
 void TouchGFXHAL::configureInterrupts()
 {
-    // Calling parent implementation of configureInterrupts().
-    //
-    // To overwrite the generated implementation, omit the call to the parent function
-    // and implement the needed functionality here.
-
-    TouchGFXGeneratedHAL::configureInterrupts();
+    // Interrupt priorities are configured by CubeMX in the .ioc file and applied
+    // during peripheral MSP initialization.
 }
 
 /**
@@ -150,11 +148,19 @@ void TouchGFXHAL::enableLCDControllerInterrupt()
 
 bool TouchGFXHAL::beginFrame()
 {
-    return TouchGFXGeneratedHAL::beginFrame();
+    bool shouldRender = TouchGFXGeneratedHAL::beginFrame();
+    if (shouldRender)
+    {
+        touchgfx::GPIO::set(touchgfx::GPIO::RENDER_TIME);
+        touchgfx::GPIO::set(touchgfx::GPIO::MCU_ACTIVE);
+    }
+    return shouldRender;
 }
 
 void TouchGFXHAL::endFrame()
 {
+    touchgfx::GPIO::clear(touchgfx::GPIO::RENDER_TIME);
+    touchgfx::GPIO::clear(touchgfx::GPIO::MCU_ACTIVE);
     TouchGFXGeneratedHAL::endFrame();
 }
 

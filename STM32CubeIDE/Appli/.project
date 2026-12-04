@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
 	<name>H7R_70D5_Appli</name>
-	<comment></comment>
+	<comment/>
 	<projects>
 	</projects>
 	<buildSpec>
@@ -291,14 +291,99 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Inc/uart_echo.h</locationURI>
 		</link>
 		<link>
+			<name>Application/User/TouchGFX/App</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/App</locationURI>
+		</link>
+		<link>
+			<name>Application/User/TouchGFX/target</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/FrontendApplication.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/common/FrontendApplication.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/EV_ChargerScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/ev_chargerscreen_screen/EV_ChargerScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/EV_ChargerScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/ev_chargerscreen_screen/EV_ChargerScreenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/IndustrialScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/industrialscreen_screen/IndustrialScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/IndustrialScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/industrialscreen_screen/IndustrialScreenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MainScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/mainscreen_screen/MainScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MainScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/mainscreen_screen/MainScreenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MedicalScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/medicalscreen_screen/MedicalScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MedicalScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/medicalscreen_screen/MedicalScreenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MenuScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/menuscreen_screen/MenuScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/MenuScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/menuscreen_screen/MenuScreenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/Model.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/model/Model.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/screenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/screen_screen/screenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/screenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/screen_screen/screenView.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/StartScreenPresenter.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/startscreen_screen/StartScreenPresenter.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/gui/StartScreenView.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/startscreen_screen/StartScreenView.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/ApplicationFontProvider.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/ApplicationFontProvider.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/generated/BitmapDatabase.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/BitmapDatabase.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/CachedFont.cpp</name>
@@ -331,14 +416,19 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Font_verdana_20_4bpp_0.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/Font_verdana_30_4bpp_0.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Font_verdana_30_4bpp_0.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/Font_verdana_40_4bpp_0.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Font_verdana_40_4bpp_0.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/FrontendApplicationBase.cpp</name>
+			<name>Application/User/generated/Font_verdana_60_4bpp_0.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Font_verdana_60_4bpp_0.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/GeneratedFont.cpp</name>
@@ -356,24 +446,19 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Kerning_verdana_20_4bpp.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/Kerning_verdana_30_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Kerning_verdana_30_4bpp.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/Kerning_verdana_40_4bpp.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Kerning_verdana_40_4bpp.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/LanguageGb.cpp</name>
+			<name>Application/User/generated/Kerning_verdana_60_4bpp.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/LanguageGb.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/generated/MainScreenViewBase.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/mainscreen_screen/MainScreenViewBase.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/generated/SVGDatabase.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/SVGDatabase.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Kerning_verdana_60_4bpp.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/Table_verdana_10_4bpp.cpp</name>
@@ -386,19 +471,19 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Table_verdana_20_4bpp.cpp</locationURI>
 		</link>
 		<link>
+			<name>Application/User/generated/Table_verdana_30_4bpp.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Table_verdana_30_4bpp.cpp</locationURI>
+		</link>
+		<link>
 			<name>Application/User/generated/Table_verdana_40_4bpp.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Table_verdana_40_4bpp.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/Texts.cpp</name>
+			<name>Application/User/generated/Table_verdana_60_4bpp.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/Texts.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/generated/TypedTextDatabase.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/TypedTextDatabase.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/Table_verdana_60_4bpp.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/UnmappedDataFont.cpp</name>
@@ -409,6 +494,376 @@
 			<name>Application/User/generated/VectorFontRendererBuffers.cpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/fonts/src/VectorFontRendererBuffers.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/FrontendApplicationBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/EV_ChargerScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/ev_chargerscreen_screen/EV_ChargerScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/IndustrialScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/industrialscreen_screen/IndustrialScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/MainScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/mainscreen_screen/MainScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/MedicalScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/medicalscreen_screen/MedicalScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/MenuScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/menuscreen_screen/MenuScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/screenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/StartScreenViewBase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/startscreen_screen/StartScreenViewBase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_EV_charger_background.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_EV_charger_background.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_NumberBackground.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_NumberBackground.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_SilverLine_bar.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_SilverLine_bar.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_active_dot.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_active_dot.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_application-rate-gauge-indicator-single-ring_1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_application-rate-gauge-indicator-single-ring_1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_application-rate-gauge-main-single-ring_1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_application-rate-gauge-main-single-ring_1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_block_for_covering_charging.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_block_for_covering_charging.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_inactive_dot.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_inactive_dot.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_information_card1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card2.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_information_card2.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_base.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_slider_base.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_indicator.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_slider_indicator.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_knob.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_slider_knob.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_start_charging_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_start_charging_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_stop_charging_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_stop_charging_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_switch-off-transparent.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_switch-off-transparent.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_switch-on-cyan-dark-text.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_ev_charger_ui/image_switch-on-cyan-dark-text.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_Arrow_Indicator.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_Arrow_Indicator.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_active_dot_11.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_active_dot_11.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_background_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_background_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_inactive_dot_11.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_inactive_dot_11.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card_11.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_information_card_11.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card_12.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_information_card_12.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card_13.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_information_card_13.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_insudtrial_background.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_insudtrial_background.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_mode_state1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_mode_state1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_mode_state2.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_mode_state2.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_mode_state3.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_mode_state3.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_reset_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_reset_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_base11.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_slider_base11.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_indicator12.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_slider_indicator12.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_knob11.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_slider_knob11.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_stop_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_stop_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_tank_slider_base.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_tank_slider_base.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_tank_slider_indicator.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_tank_slider_indicator.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_value_close_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_value_close_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_value_open_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_industrial/image_value_open_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_NIBP_interval_state1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_NIBP_interval_state1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_NIBP_interval_state2.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_NIBP_interval_state2.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_NIBP_interval_state3.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_NIBP_interval_state3.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_active_radiobutton_21.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_active_radiobutton_21.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_ecg_waveform_1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_ecg_waveform_1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_inactive_radiobutton_22.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_inactive_radiobutton_22.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card_21.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_information_card_21.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_information_card_22.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_information_card_22.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_measure_NIBP_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_measure_NIBP_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_medical_background.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_medical_background.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_resp_waveform_1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_resp_waveform_1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_base_21.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_slider_base_21.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_indicator_22.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_slider_indicator_22.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_slider_knob_21.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_slider_knob_21.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_spo2_waveform_1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_spo2_waveform_1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_wave_speed_state1.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_wave_speed_state1.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_wave_speed_state2.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_wave_speed_state2.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_wave_speed_state3.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_medical/image_wave_speed_state3.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_ev_charger_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_menu_page/image_ev_charger_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_industrial_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_menu_page/image_industrial_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_medical_button.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_menu_page/image_medical_button.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_menu_page_background.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/12_menu_page/image_menu_page_background.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/BitmapDatabase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/BitmapDatabase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/SVGDatabase.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/SVGDatabase.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_normal.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_normal.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_pressed.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_pressed.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_alternate_theme_images_widgets_gauge_medium_needles_smooth.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_gauge_medium_needles_smooth.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_alternate_theme_images_widgets_swipecontainer_medium_off_normal.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_swipecontainer_medium_off_normal.cpp</locationURI>
+		</link>
+		<link>
+			<name>Application/User/generated/image_alternate_theme_images_widgets_swipecontainer_medium_on_active.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_swipecontainer_medium_on_active.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/image_HEPA_1.cpp</name>
@@ -426,14 +881,14 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/image_HEPA_3.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_normal.cpp</name>
+			<name>Application/User/generated/image_Menu_Button.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_normal.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/image_Menu_Button.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_pressed.cpp</name>
+			<name>Application/User/generated/image_a0_start.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/__generated/image_alternate_theme_images_widgets_button_regular_height_50_medium_rounded_pressed.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/image_a0_start.cpp</locationURI>
 		</link>
 		<link>
 			<name>Application/User/generated/image_button_01_00.cpp</name>
@@ -446,84 +901,19 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/images/src/image_button_01_01.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/generated/screenViewBase.cpp</name>
+			<name>Application/User/generated/LanguageGb.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/LanguageGb.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/gui/FrontendApplication.cpp</name>
+			<name>Application/User/generated/Texts.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/common/FrontendApplication.cpp</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/Texts.cpp</locationURI>
 		</link>
 		<link>
-			<name>Application/User/gui/MainScreenPresenter.cpp</name>
+			<name>Application/User/generated/TypedTextDatabase.cpp</name>
 			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/mainscreen_screen/MainScreenPresenter.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/gui/MainScreenView.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/mainscreen_screen/MainScreenView.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/gui/Model.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/model/Model.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/gui/screenPresenter.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/screen_screen/screenPresenter.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/gui/screenView.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/gui/src/screen_screen/screenView.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/App/app_touchgfx.c</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/App/app_touchgfx.c</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/STM32TouchController.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/STM32TouchController.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/TouchGFXGPIO.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/TouchGFXGPIO.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/TouchGFXHAL.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/TouchGFXHAL.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/generated/OSWrappers.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/generated/OSWrappers.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/generated/STM32DMA.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/generated/STM32DMA.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/generated/TouchGFXConfiguration.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/generated/TouchGFXConfiguration.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/generated/TouchGFXGeneratedHAL.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/generated/TouchGFXGeneratedHAL.cpp</locationURI>
-		</link>
-		<link>
-			<name>Application/User/TouchGFX/target/generated/nema_hal.c</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/target/generated/nema_hal.c</locationURI>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/TouchGFX/generated/texts/src/TypedTextDatabase.cpp</locationURI>
 		</link>
 	</linkedResources>
 </projectDescription>

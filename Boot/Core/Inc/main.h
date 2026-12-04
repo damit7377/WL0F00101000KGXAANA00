@@ -57,6 +57,12 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define RENDER_TIME_Pin GPIO_PIN_3
+#define RENDER_TIME_GPIO_Port GPIOF
+#define VSYNC_FREQ_Pin GPIO_PIN_2
+#define VSYNC_FREQ_GPIO_Port GPIOF
+#define FRAME_RATE_Pin GPIO_PIN_4
+#define FRAME_RATE_GPIO_Port GPIOF
 #define TFT_EN_Pin GPIO_PIN_15
 #define TFT_EN_GPIO_Port GPIOE
 #define TFT_SETB_Pin GPIO_PIN_3
@@ -65,6 +71,8 @@ void Error_Handler(void);
 #define BL_EN_GPIO_Port GPIOG
 #define BL_PWM_Pin GPIO_PIN_8
 #define BL_PWM_GPIO_Port GPIOF
+#define MCU_ACTIVE_Pin GPIO_PIN_6
+#define MCU_ACTIVE_GPIO_Port GPIOF
 #define TFT_LR_Pin GPIO_PIN_7
 #define TFT_LR_GPIO_Port GPION
 #define OSC_IN_Pin GPIO_PIN_0

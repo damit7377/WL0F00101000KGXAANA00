@@ -17,25 +17,49 @@ public:
 
     virtual void changeToStartScreen()
     {
-        gotoMainScreenScreenNoTransition();
+        gotoStartScreenScreenNoTransition();
     }
-
-    // MainScreen
-    void gotoMainScreenScreenNoTransition();
 
     // screen
     void gotoscreenScreenNoTransition();
+
+    // StartScreen
+    void gotoStartScreenScreenNoTransition();
+
+    // MenuScreen
+    void gotoMenuScreenScreenNoTransition();
+
+    // MedicalScreen
+    void gotoMedicalScreenScreenNoTransition();
+
+    // IndustrialScreen
+    void gotoIndustrialScreenScreenNoTransition();
+
+    // EV_ChargerScreen
+    void gotoEV_ChargerScreenScreenNoTransition();
 
 protected:
     touchgfx::Callback<FrontendApplicationBase> transitionCallback;
     FrontendHeap& frontendHeap;
     Model& model;
 
-    // MainScreen
-    void gotoMainScreenScreenNoTransitionImpl();
-
     // screen
     void gotoscreenScreenNoTransitionImpl();
+
+    // StartScreen
+    void gotoStartScreenScreenNoTransitionImpl();
+
+    // MenuScreen
+    void gotoMenuScreenScreenNoTransitionImpl();
+
+    // MedicalScreen
+    void gotoMedicalScreenScreenNoTransitionImpl();
+
+    // IndustrialScreen
+    void gotoIndustrialScreenScreenNoTransitionImpl();
+
+    // EV_ChargerScreen
+    void gotoEV_ChargerScreenScreenNoTransitionImpl();
 };
 
 #endif // FRONTENDAPPLICATIONBASE_HPP

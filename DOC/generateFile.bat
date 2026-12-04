@@ -3,9 +3,12 @@ setlocal
 
 cd /d "%~dp0"
 
+set "BUILD_CONFIG=%~1"
+if "%BUILD_CONFIG%"=="" set "BUILD_CONFIG=Debug"
+
 set "SREC_CAT=%CD%\srec_cat.exe"
 set "BOOT_BIN=%CD%\..\STM32CubeIDE\Boot\Debug\H7R_70D5_Boot.bin"
-set "APPLI_HEX=%CD%\..\STM32CubeIDE\Appli\Debug\H7R_70D5_Appli.hex"
+set "APPLI_HEX=%CD%\..\STM32CubeIDE\Appli\%BUILD_CONFIG%\H7R_70D5_Appli.hex"
 set "APPLI_BIN=%CD%\APPLI.BIN"
 set "RESORCE_BIN=%CD%\RESORCE.BIN"
 set "OUTPUT_HEX=%CD%\H7R_70D5_All.hex"

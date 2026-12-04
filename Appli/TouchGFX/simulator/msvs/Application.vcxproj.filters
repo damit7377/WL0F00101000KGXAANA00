@@ -196,6 +196,66 @@
     <Filter Include="Header Files\generated\gui_generated\mainscreen_screen">
       <UniqueIdentifier>81C3F03A-D5F5-2046-998A-5D173086B23D</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\gui\startscreen_screen">
+      <UniqueIdentifier>ECF9B1F5-CE49-8C68-25B8-F2F70D1D0DD3</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\startscreen_screen">
+      <UniqueIdentifier>6234B1C2-007C-E3AF-1338-03E3D2CE2A16</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\ev_chargerscreen_screen">
+      <UniqueIdentifier>F04A42A7-1343-B69C-F601-45F0AEECE430</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\industrialscreen_screen">
+      <UniqueIdentifier>31422164-CF90-6469-5984-6D332AE232F6</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\industrialscreen_screen">
+      <UniqueIdentifier>47B62B54-1C3F-6C1A-8DEA-355C9B318C0A</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\ev_chargerscreen_screen">
+      <UniqueIdentifier>E8076CB0-E588-46EB-31B9-B9FAC75FCACD</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\menuscreen_screen">
+      <UniqueIdentifier>9BE2B4C1-FEE9-E64C-E9EA-BEDE617F8A64</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\menuscreen_screen">
+      <UniqueIdentifier>8EF5AF34-7D1F-0AAD-2661-305EFE8C2D12</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\medicalscreen_screen">
+      <UniqueIdentifier>81A40A5F-7B69-A9B4-B5E1-C3C7F31EC815</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\medicalscreen_screen">
+      <UniqueIdentifier>7FCC2331-2477-C098-7248-AA3D10D3DB4A</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\ev_chargerscreen_screen">
+      <UniqueIdentifier>BF0758DB-B142-521E-FAA5-CFBC34B63F2B</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\ev_chargerscreen_screen">
+      <UniqueIdentifier>43DBA596-17DB-5691-760C-C04FEEBE8B75</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\startscreen_screen">
+      <UniqueIdentifier>7B15CD37-846D-C118-7DB7-C147D84C0B1C</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\startscreen_screen">
+      <UniqueIdentifier>FCDEB1B2-1022-5C6D-59E2-12C8BA9E0C13</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\menuscreen_screen">
+      <UniqueIdentifier>AF7FBF45-8E97-B2DB-0DE2-A842DEEB3451</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\menuscreen_screen">
+      <UniqueIdentifier>050A5B96-5FBA-AE9F-18A2-CB16EC1D9E33</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\medicalscreen_screen">
+      <UniqueIdentifier>4582800F-4C14-7B15-7AAF-F55320AA0C9E</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\medicalscreen_screen">
+      <UniqueIdentifier>65D1FA1F-E790-5FC7-E0EB-BEC88A435B23</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\industrialscreen_screen">
+      <UniqueIdentifier>E5A7C661-C8C2-AC2E-0615-9CE5A968B6DB</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\industrialscreen_screen">
+      <UniqueIdentifier>55DB61B2-3D4C-3702-17D6-350B3F420B46</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(TouchGFXReleasePath)\framework\source\platform\driver\touch\SDL2TouchController.cpp">
@@ -245,6 +305,51 @@
     </ClCompile>
     <ClCompile Include="..\..\generated\gui_generated\src\mainscreen_screen\MainScreenViewBase.cpp">
       <Filter>Source Files\generated\gui_generated\mainscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\ev_chargerscreen_screen\EV_ChargerScreenPresenter.cpp">
+      <Filter>Source Files\gui\ev_chargerscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\ev_chargerscreen_screen\EV_ChargerScreenView.cpp">
+      <Filter>Source Files\gui\ev_chargerscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\ev_chargerscreen_screen\EV_ChargerScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\ev_chargerscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\industrialscreen_screen\IndustrialScreenPresenter.cpp">
+      <Filter>Source Files\gui\industrialscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\industrialscreen_screen\IndustrialScreenView.cpp">
+      <Filter>Source Files\gui\industrialscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\industrialscreen_screen\IndustrialScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\industrialscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\medicalscreen_screen\MedicalScreenPresenter.cpp">
+      <Filter>Source Files\gui\medicalscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\medicalscreen_screen\MedicalScreenView.cpp">
+      <Filter>Source Files\gui\medicalscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\medicalscreen_screen\MedicalScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\medicalscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\menuscreen_screen\MenuScreenPresenter.cpp">
+      <Filter>Source Files\gui\menuscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\menuscreen_screen\MenuScreenView.cpp">
+      <Filter>Source Files\gui\menuscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\menuscreen_screen\MenuScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\menuscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\startscreen_screen\StartScreenPresenter.cpp">
+      <Filter>Source Files\gui\startscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\startscreen_screen\StartScreenView.cpp">
+      <Filter>Source Files\gui\startscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\startscreen_screen\StartScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\startscreen_screen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -705,6 +810,51 @@
     </ClInclude>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\mainscreen_screen\MainScreenViewBase.hpp">
       <Filter>Header Files\generated\gui_generated\mainscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\ev_chargerscreen_screen\EV_ChargerScreenPresenter.hpp">
+      <Filter>Header Files\gui\ev_chargerscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\ev_chargerscreen_screen\EV_ChargerScreenView.hpp">
+      <Filter>Header Files\gui\ev_chargerscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\ev_chargerscreen_screen\EV_ChargerScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\ev_chargerscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\industrialscreen_screen\IndustrialScreenPresenter.hpp">
+      <Filter>Header Files\gui\industrialscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\industrialscreen_screen\IndustrialScreenView.hpp">
+      <Filter>Header Files\gui\industrialscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\industrialscreen_screen\IndustrialScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\industrialscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\medicalscreen_screen\MedicalScreenPresenter.hpp">
+      <Filter>Header Files\gui\medicalscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\medicalscreen_screen\MedicalScreenView.hpp">
+      <Filter>Header Files\gui\medicalscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\medicalscreen_screen\MedicalScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\medicalscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\menuscreen_screen\MenuScreenPresenter.hpp">
+      <Filter>Header Files\gui\menuscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\menuscreen_screen\MenuScreenView.hpp">
+      <Filter>Header Files\gui\menuscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\menuscreen_screen\MenuScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\menuscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\startscreen_screen\StartScreenPresenter.hpp">
+      <Filter>Header Files\gui\startscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\startscreen_screen\StartScreenView.hpp">
+      <Filter>Header Files\gui\startscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\startscreen_screen\StartScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\startscreen_screen</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
